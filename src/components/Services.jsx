@@ -1,65 +1,60 @@
-import React from "react";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { FaCode, FaPaintBrush, FaServer, FaLayerGroup, FaDatabase, FaCloud } from "react-icons/fa";
+
 const services = [
-  {
-    id: 1,
-    title: "Web Development",
-    description:
-      "Building responsive and dynamic websites using modern technologies like React, Node.js, and more.",
-  },
-  {
-    id: 2,
-    title: "Frontend Development",
-    description:
-      "Creating visually appealing and user-friendly interfaces with HTML, CSS, and JavaScript frameworks.",
-  },
-  {
-    id: 3,
-    title: "Backend Development",
-    description:
-      "Developing robust server-side applications and APIs to ensure seamless functionality and performance.",
-  },
-  {
-    id: 4,
-    title: "Full-Stack Development",
-    description:
-      "Combining frontend and backend expertise to deliver complete web solutions from concept to deployment.",
-  },
-  {
-    id: 5,
-    title:"Redux and State Management",
-    description:"Implementing state management solutions using Redux to enhance application performance and maintainability.",
-  },
-  {
-    id: 6,
-   title:"DevOps and Cloud Deployment",
-   description:"Implementing DevOps practices and deploying applications on cloud platforms for scalability and reliability.",
-  }
+  { icon: FaCode,        title: "Web Development",      desc: "Responsive, dynamic websites built with React, Node.js, and modern tooling." },
+  { icon: FaPaintBrush,  title: "Frontend Development", desc: "Clean, accessible UIs with smooth interactions and great user experience." },
+  { icon: FaServer,      title: "Backend Development",  desc: "Robust REST APIs and server-side logic with Node.js, Express, and FastAPI." },
+  { icon: FaLayerGroup,  title: "Full-Stack Solutions",  desc: "End-to-end web solutions — from database design to production deployment." },
+  { icon: FaDatabase,    title: "State Management",     desc: "Scalable state architecture using Redux, Context API, and Zustand." },
+  { icon: FaCloud,       title: "Cloud & DevOps",       desc: "CI/CD pipelines and cloud deployments for scalable, reliable applications." },
 ];
 
 const Services = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <div className="bg-black text-white py-20" id="services">
-      <div className="container mx-auto px-8 md:px-16 lg:px-24">
-        <h2 className="text-4xl font-bold text-center mb-12">Services</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className="bg-gray-800 px-6  pb-6 rounded-lg  hover:shadow-lg transform transition-transform duration-300 hover:scale-105"
-            >
-              <div className="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-linear-to-r from-green-600 to-blue-400">
-                {service.id}
-              </div>
-              <h3 className="mt-2 text-2xl font-bold text-transparent bg-clip-text bg-linear-to-r from-green-400 to-blue-500">
-                {service.title}
-              </h3>
-              <p className="mt-2 text-gray-300">{service.description}</p>
-              <a href="#" className="mt-4 inline-block text-green-400 hover:text-blue-500">Read More</a>
-            </div>
-          ))}
+    <section id="services" ref={ref} className="bg-[#0a0a0a] text-white py-24 border-t border-white/5">
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="mb-16"
+        >
+          <p className="text-green-400 text-xs font-semibold tracking-widest uppercase mb-2">What I do</p>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">Services</span>
+          </h2>
+          <div className="mt-3 w-10 h-[3px] rounded-full bg-gradient-to-r from-green-400 to-blue-500" />
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <motion.div
+                key={s.title}
+                initial={{ opacity: 0, y: 28 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                whileHover={{ y: -4 }}
+                className="group bg-[#111] border border-gray-800 hover:border-green-500/30 rounded-xl p-6 transition-all duration-250"
+              >
+                <div className="w-10 h-10 rounded-lg bg-green-500/8 border border-green-500/15 flex items-center justify-center mb-5 group-hover:bg-green-500/12 transition-colors">
+                  <Icon className="text-green-400 text-base" />
+                </div>
+                <h3 className="text-base font-semibold text-white mb-2">{s.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{s.desc}</p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
