@@ -31,7 +31,7 @@ const Hero = () => {
   }, [displayed, deleting, roleIndex]);
 
   return (
-    <section id="home" className="min-h-screen bg-[#ecf0f3] border-b border-gray-200 pt-[72px]">
+    <section id="home" className="min-h-screen bg-[#ecf0f3] border-b border-gray-200 pt-[72px] overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="flex flex-col-reverse lg:flex-row items-center gap-10 min-h-screen py-28 lg:py-0">
 
@@ -126,8 +126,8 @@ const Hero = () => {
             <img
               src={HeroImage}
               alt="Ashim Poudel"
-              className="w-full object-cover object-top"
-              style={{ height: "70vh" }}
+              className="w-full md:w-64 lg:w-full object-contain lg:object-cover lg:object-top"
+              style={{ height: "auto", maxHeight: "70vh" }}
             />
           </motion.div>
 
