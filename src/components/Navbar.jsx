@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import logoImage from "../assets/pp.jpg";
 
 const links = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "HOME" },
+  { id: "features", label: "ABOUT" },
+  { id: "services", label: "SERVICES" },
+  { id: "portfolio", label: "PORTFOLIO" },
+  { id: "contact", label: "CONTACT" },
 ];
 
 const Navbar = () => {
@@ -33,35 +34,37 @@ const Navbar = () => {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/5 shadow-xl"
-          : "bg-transparent"
+          ? "bg-[#ecf0f3]/90 backdrop-blur-md shadow-sm border-b border-gray-200"
+          : "bg-[#ecf0f3]"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center">
 
-        {/* Logo */}
-        <a
-          href="#home"
-          className="w-10 h-10 rounded-lg border border-green-500/40 bg-green-500/5 flex items-center justify-center text-sm font-bold text-green-400 hover:bg-green-500/10 hover:border-green-400/70 transition-all duration-200"
-        >
-          AP
+        {/* Logo Section */}
+        <a href="#home" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-gray-200">
+            <img src={logoImage} alt="Logo" className="w-full h-full object-cover" />
+          </div>
+          <span className="text-xl font-bold tracking-wider text-[#1e2125]">
+            ASHIM POUDEL
+          </span>
         </a>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop Navigation Links */}
+        <div className="hidden lg:flex items-center gap-7">
           {links.map(({ id, label }) => (
             <a
               key={id}
               href={`#${id}`}
-              className={`relative text-sm font-medium pb-1 transition-colors duration-200 ${
-                active === id ? "text-white" : "text-gray-500 hover:text-gray-200"
+              className={`relative text-xs font-semibold tracking-wider transition-colors duration-200 ${
+                active === id ? "text-[#0ea5e9]" : "text-[#3c3e41] hover:text-[#0ea5e9]"
               }`}
             >
               {label}
               {active === id && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-green-400 to-blue-500"
+                  className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#0ea5e9]"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
@@ -69,21 +72,22 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Hire Me */}
-        <motion.a
-          href="#contact"
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          className="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-green-500 to-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-lg shadow-green-500/20"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
-          Hire Me
-        </motion.a>
+        {/* Action Buttons */}
+        <div className="hidden lg:flex items-center gap-4">
+          <motion.a
+            href="#contact"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            className="text-xs font-semibold text-[#0ea5e9] px-5 py-2.5 rounded-lg border border-[#0ea5e9] hover:bg-[#0ea5e9] hover:text-white transition-colors"
+          >
+            HIRE ME
+          </motion.a>
+        </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile menu toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-gray-400 hover:text-white transition-colors p-1"
+          className="lg:hidden text-[#1e2125] p-2 rounded-lg border border-gray-200"
         >
           <div className="w-5 flex flex-col gap-1.5">
             <motion.span animate={menuOpen ? { rotate: 45, y: 7 } : {}} className="block h-0.5 bg-current rounded-full" />
@@ -93,7 +97,7 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile Navigation Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -101,18 +105,18 @@ const Navbar = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-[#0a0a0a] border-t border-white/5"
+            className="lg:hidden overflow-hidden bg-[#ecf0f3] border-t border-gray-200"
           >
-            <div className="px-6 py-5 flex flex-col gap-1">
+            <div className="px-6 py-5 flex flex-col gap-2">
               {links.map(({ id, label }) => (
                 <a
                   key={id}
                   href={`#${id}`}
                   onClick={() => setMenuOpen(false)}
-                  className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
+                  className={`py-2 px-3 rounded-md text-xs font-bold tracking-wider transition-colors ${
                     active === id
-                      ? "text-green-400 bg-green-500/8"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                      ? "text-[#0ea5e9] bg-white/50"
+                      : "text-[#3c3e41] hover:text-[#0ea5e9]"
                   }`}
                 >
                   {label}
@@ -121,9 +125,9 @@ const Navbar = () => {
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="mt-3 text-center bg-gradient-to-r from-green-500 to-blue-500 text-white text-sm font-semibold py-3 rounded-lg"
+                className="mt-3 text-center text-xs font-semibold text-white py-3 rounded-lg bg-[#0ea5e9]"
               >
-                Hire Me
+                HIRE ME
               </a>
             </div>
           </motion.div>

@@ -1,127 +1,106 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { FiMail, FiPhoneCall, FiMapPin, FiArrowRight } from "react-icons/fi";
 
 const info = [
-  { icon: FaEnvelope, label: "Email", value: "ashimpdl7@gmail.com", href: "mailto:ashimpdl7@gmail.com" },
-  { icon: FaPhone,    label: "Phone", value: "+977 9866938081",      href: "tel:+9779866938081" },
-  { icon: FaMapMarkerAlt, label: "Location", value: "Nepalgunj, Nepal", href: null },
+  { icon: FiMail, label: "EMAIL", value: "ashimpdl7@gmail.com", href: "mailto:ashimpdl7@gmail.com" },
+  { icon: FiPhoneCall, label: "PHONE", value: "+977 9866938081", href: "tel:+9779866938081" },
+  { icon: FiMapPin, label: "LOCATION", value: "Nepalgunj, Nepal", href: null },
 ];
+
+const inputClass = "w-full bg-white border border-gray-200 text-[#1e2125] rounded-lg px-4 py-3 text-sm outline-none focus:border-[#0ea5e9] transition-colors";
 
 const Contact = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="contact" ref={ref} className="bg-[#0a0a0a] text-white py-24 border-t border-white/5">
-      <div className="max-w-6xl mx-auto px-6 md:px-10">
+    <section id="contact" ref={ref} className="bg-[#ecf0f3] py-24 border-t border-gray-200">
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="mb-16"
+          className="text-center mb-14"
         >
-          <p className="text-green-400 text-xs font-semibold tracking-widest uppercase mb-2">Get in touch</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-            Contact <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">Me</span>
-          </h2>
-          <div className="mt-3 w-10 h-[3px] rounded-full bg-gradient-to-r from-green-400 to-blue-500" />
+          <p className="text-[#0ea5e9] text-xs font-semibold tracking-[2px] uppercase mb-2">Contact</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1e2125]">Get In Touch</h2>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-          {/* Left */}
+          {/* Info Card */}
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
+            initial={{ opacity: 0, x: -20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="md:w-80 shrink-0"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-5 bg-white rounded-2xl p-8 shadow-sm border border-gray-100"
           >
-            <h3 className="text-xl font-bold mb-2">Let's work together</h3>
-            <p className="text-gray-400 text-sm leading-relaxed mb-8">
-              I'm open to new projects, freelance work, or full-time opportunities. Feel free to reach out!
+            <h3 className="text-xl font-bold text-[#1e2125] mb-2">Let's work together</h3>
+            <p className="text-gray-500 text-sm leading-relaxed mb-8">
+              Available for freelance work and full-time positions. Reach out via phone or email.
             </p>
-
-            <div className="space-y-4">
-              {info.map(({ icon: Icon, label, value, href }, i) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.3 + i * 0.1 }}
-                  className="flex items-center gap-4 p-3.5 rounded-xl bg-[#111] border border-gray-800 hover:border-green-500/25 transition-colors"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-green-500/8 border border-green-500/15 flex items-center justify-center shrink-0">
-                    <Icon className="text-green-400 text-sm" />
+            <div className="space-y-5">
+              {info.map(({ icon: Icon, label, value, href }) => (
+                <div key={label} className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-[#0ea5e9]/10 flex items-center justify-center text-[#0ea5e9]">
+                    <Icon size={18} />
                   </div>
                   <div>
-                    <p className="text-[10px] text-gray-600 uppercase tracking-wider mb-0.5">{label}</p>
+                    <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider mb-0.5">{label}</p>
                     {href ? (
-                      <a href={href} className="text-gray-300 hover:text-green-400 text-sm font-medium transition-colors">
-                        {value}
-                      </a>
+                      <a href={href} className="text-[#1e2125] hover:text-[#0ea5e9] text-sm font-medium transition-colors">{value}</a>
                     ) : (
-                      <p className="text-gray-300 text-sm font-medium">{value}</p>
+                      <p className="text-[#1e2125] text-sm font-medium">{value}</p>
                     )}
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Right — Form */}
+          {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: 25 }}
+            initial={{ opacity: 0, x: 20 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.2 }}
-            className="flex-1"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="lg:col-span-7 bg-white rounded-2xl p-8 shadow-sm border border-gray-100"
           >
-            <form className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="text-xs text-gray-500 uppercase tracking-wider mb-1.5 block">Your Name</label>
-                  <input
-                    type="text"
-                    placeholder="John Doe"
-                    className="w-full bg-[#111] border border-gray-800 focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 text-white placeholder-gray-600 rounded-lg px-4 py-3 text-sm outline-none transition-all"
-                  />
+                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Your Name</label>
+                  <input type="text" placeholder="John Doe" className={inputClass} />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-500 uppercase tracking-wider mb-1.5 block">Email Address</label>
-                  <input
-                    type="email"
-                    placeholder="john@example.com"
-                    className="w-full bg-[#111] border border-gray-800 focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 text-white placeholder-gray-600 rounded-lg px-4 py-3 text-sm outline-none transition-all"
-                  />
+                  <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Phone Number</label>
+                  <input type="text" placeholder="+1 234 567 890" className={inputClass} />
                 </div>
               </div>
               <div>
-                <label className="text-xs text-gray-500 uppercase tracking-wider mb-1.5 block">Subject</label>
-                <input
-                  type="text"
-                  placeholder="Project inquiry..."
-                  className="w-full bg-[#111] border border-gray-800 focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 text-white placeholder-gray-600 rounded-lg px-4 py-3 text-sm outline-none transition-all"
-                />
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Email Address</label>
+                <input type="email" placeholder="john@example.com" className={inputClass} />
               </div>
               <div>
-                <label className="text-xs text-gray-500 uppercase tracking-wider mb-1.5 block">Message</label>
-                <textarea
-                  rows="5"
-                  placeholder="Tell me about your project..."
-                  className="w-full bg-[#111] border border-gray-800 focus:border-green-500/50 focus:ring-1 focus:ring-green-500/20 text-white placeholder-gray-600 rounded-lg px-4 py-3 text-sm outline-none transition-all resize-none"
-                />
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Subject</label>
+                <input type="text" placeholder="Project Inquiry" className={inputClass} />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Message</label>
+                <textarea rows="5" placeholder="Tell me about your project..." className={`${inputClass} resize-none`} />
               </div>
               <motion.button
-                whileHover={{ scale: 1.02, boxShadow: "0 8px 25px rgba(74,222,128,0.2)" }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full bg-gradient-to-r from-green-500 to-blue-500 text-white font-semibold py-3.5 rounded-lg text-sm shadow-lg shadow-green-500/15"
+                className="w-full bg-[#0ea5e9] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#0284c7] transition-colors flex items-center justify-center gap-2"
               >
-                Send Message →
+                Send Message <FiArrowRight size={16} />
               </motion.button>
             </form>
           </motion.div>
+
         </div>
       </div>
     </section>

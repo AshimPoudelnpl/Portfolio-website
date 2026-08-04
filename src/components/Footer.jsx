@@ -1,44 +1,44 @@
-import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import ppImage from "../assets/pp.jpg";
 
 const socials = [
-  { icon: FaGithub,    href: "https://github.com/AshimPoudelnpl",                  label: "GitHub" },
-  { icon: FaLinkedin,  href: "https://www.linkedin.com/in/ashim-pdl-5576142a8/",   label: "LinkedIn" },
-  { icon: FaInstagram, href: "https://www.instagram.com/ashim_pdl1/",              label: "Instagram" },
-  { icon: FaFacebook,  href: "https://www.facebook.com/ashim.poudel.92/",          label: "Facebook" },
+  { icon: FaGithub, href: "https://github.com/AshimPoudelnpl", label: "GitHub" },
+  { icon: FaLinkedinIn, href: "https://www.linkedin.com/in/ashim-pdl-5576142a8/", label: "LinkedIn" },
+  { icon: FaInstagram, href: "https://www.instagram.com/ashim_pdl1/", label: "Instagram" },
+  { icon: FaFacebookF, href: "https://www.facebook.com/ashim.poudel.92/", label: "Facebook" },
 ];
 
 const navLinks = [
-  { label: "Home",     href: "#home" },
-  { label: "About",    href: "#about" },
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#features" },
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact",  href: "#contact" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const Footer = () => (
-  <footer className="bg-[#080808] border-t border-white/5 text-white">
-    <div className="max-w-6xl mx-auto px-6 md:px-10 py-10">
-      <div className="flex flex-col md:flex-row justify-between gap-8 mb-8">
+  <footer className="bg-[#ecf0f3] border-t border-gray-200 py-12">
+    <div className="max-w-7xl mx-auto px-6 md:px-10">
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-200">
 
         {/* Brand */}
-        <div>
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="w-8 h-8 rounded-lg border border-green-500/30 bg-green-500/5 flex items-center justify-center text-xs font-bold text-green-400">
-              AP
-            </div>
-            <span className="font-bold text-white">Ashim Poudel</span>
+        <div className="flex items-center gap-4">
+          <img src={ppImage} alt="Ashim Poudel" className="w-14 h-14 rounded-xl object-cover" />
+          <div>
+            <h3 className="text-base font-bold text-[#1e2125]">Ashim Poudel</h3>
+            <p className="text-gray-500 text-xs mt-1 leading-relaxed max-w-xs">
+              Full-Stack Developer crafting responsive, performant web applications.
+            </p>
           </div>
-          <p className="text-gray-600 text-sm max-w-xs leading-relaxed">
-            Full-Stack Developer building clean, fast web experiences from Nepalgunj, Nepal.
-          </p>
         </div>
 
-        {/* Nav */}
+        {/* Quick Links */}
         <div>
-          <p className="text-xs text-gray-600 uppercase tracking-widest mb-3">Quick Links</p>
+          <p className="text-xs font-semibold text-[#0ea5e9] tracking-[2px] uppercase mb-4">Quick Links</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {navLinks.map(({ label, href }) => (
-              <a key={label} href={href} className="text-gray-500 hover:text-green-400 text-sm transition-colors">
+              <a key={label} href={href} className="text-gray-500 hover:text-[#0ea5e9] text-sm transition-colors">
                 {label}
               </a>
             ))}
@@ -46,9 +46,9 @@ const Footer = () => (
         </div>
 
         {/* Socials */}
-        <div>
-          <p className="text-xs text-gray-600 uppercase tracking-widest mb-3">Follow Me</p>
-          <div className="flex gap-2">
+        <div className="md:text-right">
+          <p className="text-xs font-semibold text-[#0ea5e9] tracking-[2px] uppercase mb-4">Find Me</p>
+          <div className="flex gap-3 md:justify-end">
             {socials.map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
@@ -56,20 +56,20 @@ const Footer = () => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-9 h-9 rounded-lg bg-[#111] border border-gray-800 hover:border-green-500/30 flex items-center justify-center text-gray-500 hover:text-green-400 transition-all duration-200"
+                className="w-9 h-9 rounded-lg border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#0ea5e9] hover:border-[#0ea5e9] transition-colors"
               >
-                <Icon size={14} />
+                <Icon size={15} />
               </a>
             ))}
           </div>
         </div>
+
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-600">
-        <p>© {new Date().getFullYear()} Ashim Poudel. All rights reserved.</p>
-        <p>Designed & Built by <span className="text-green-400">Ashim Poudel</span></p>
-      </div>
+      <p className="pt-8 text-center text-xs text-gray-400">
+        © {new Date().getFullYear()} Ashim Poudel. All rights reserved.
+      </p>
+
     </div>
   </footer>
 );

@@ -8,3 +8,9 @@
 .animate-spin-slow {
   animation: spin-slow 18s linear infinite;
 }
+/* index.css or App.css */
+body {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  font-family: 'Poppins', 'Roboto', sans-serif;
+}
