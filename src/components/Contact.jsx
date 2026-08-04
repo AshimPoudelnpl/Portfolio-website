@@ -71,16 +71,16 @@ const Contact = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Your Name</label>
-                  <input type="text" placeholder="John Doe" className={inputClass} />
+                  <input type="text" placeholder="Your name" className={inputClass} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Phone Number</label>
-                  <input type="text" placeholder="+1 234 567 890" className={inputClass} />
+                  <input type="text" placeholder="Phone Numbers" className={inputClass} />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Email Address</label>
-                <input type="email" placeholder="john@example.com" className={inputClass} />
+                <input type="email" placeholder="Gmail" className={inputClass} />
               </div>
               <div>
                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 block">Subject</label>
