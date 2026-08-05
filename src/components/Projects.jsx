@@ -1,34 +1,37 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { FaGithub } from "react-icons/fa";
-import ProjectImage1 from "../assets/votingimage.jpg";
-import ProjectImage2 from "../assets/passop.jpg";
-import ProjectImage3 from "../assets/Todolist.jpg";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import ProjectImage1 from "../assets/Projects/AnganSewa-Service Management site.png";
+import ProjectImage2 from "../assets/Projects/School Management System(SCMS).png";
+import ProjectImage3 from "../assets/Projects/Hospital Management System.png";
 
 const projects = [
   {
     id: 1,
-    name: "Voting Website",
-    desc: "A secure online voting platform with real-time results and an admin dashboard.",
-    tech: ["React", "Python", "FastAPI"],
+    name: "Angan Sewa-A service management platform",
+    desc: "Connecting homes with trusted service providers — a full-stack service management platform.",
+    tech: ["React", "Node.js", "MongoDB"],
     image: ProjectImage1,
-    github: "https://github.com/AshimPoudelnpl/EMAT",
+    live: "https://agan-sewa-connecting-homes-with-tru.vercel.app/",
+    github: "https://github.com/AshimPoudelnpl",
   },
   {
     id: 2,
-    name: "Passport Manager",
-    desc: "Full-stack credential manager with encrypted storage and user authentication.",
-    tech: ["React", "Node.js", "MongoDB"],
+    name: "Western Secondary School",
+    desc: "A school management system with student records, notices, and admin dashboard.",
+    tech: ["React", "Tailwind CSS"],
     image: ProjectImage2,
-    github: "https://github.com/AshimPoudelnpl/Password_manager",
+    live: "https://westernsecondaryschool1.vercel.app/",
+    github: "https://github.com/AshimPoudelnpl",
   },
   {
     id: 3,
-    name: "iTask — To-Do App",
-    desc: "A clean, fast task manager with local persistence and intuitive UI.",
+    name: "Swastik Hospital Management System",
+    desc: "A modern, responsive web application built with clean UI and smooth interactions.",
     tech: ["React", "Tailwind CSS"],
     image: ProjectImage3,
-    github: "https://github.com/AshimPoudelnpl/Todo_list-iTask",
+    live: "https://swastik-lilac.vercel.app/",
+    github: "https://github.com/AshimPoudelnpl",
   },
 ];
 
@@ -66,7 +69,7 @@ const Projects = () => {
                   alt={p.name}
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
                   <a
                     href={p.github}
                     target="_blank"
@@ -75,6 +78,15 @@ const Projects = () => {
                     aria-label="View on GitHub"
                   >
                     <FaGithub size={18} />
+                  </a>
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white text-[#1e2125] hover:text-[#0ea5e9] flex items-center justify-center transition-colors"
+                    aria-label="View Live"
+                  >
+                    <FaExternalLinkAlt size={15} />
                   </a>
                 </div>
               </div>
@@ -86,13 +98,21 @@ const Projects = () => {
                   {p.name}
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed mb-4">{p.desc}</p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {p.tech.map((t) => (
                     <span key={t} className="text-[11px] font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-md">
                       {t}
                     </span>
                   ))}
                 </div>
+                <a
+                  href={p.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0ea5e9] hover:underline"
+                >
+                  View Live <FaExternalLinkAlt size={10} />
+                </a>
               </div>
             </motion.div>
           ))}
