@@ -49,7 +49,7 @@ const Projects = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <p className="text-[#0ea5e9] text-xs font-semibold tracking-[2px] uppercase mb-2">Portfolio</p>
+          <p className="text-[#BBAA51] text-xs font-semibold tracking-[2px] uppercase mb-2">Portfolio</p>
           <h2 className="text-3xl md:text-4xl font-bold text-[#1e2125]">My Projects</h2>
         </motion.div>
 
@@ -74,7 +74,7 @@ const Projects = () => {
                     href={p.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-white text-[#1e2125] hover:text-[#0ea5e9] flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full bg-white text-[#1e2125] hover:text-[#BBAA51] flex items-center justify-center transition-colors"
                     aria-label="View on GitHub"
                   >
                     <FaGithub size={18} />
@@ -83,7 +83,7 @@ const Projects = () => {
                     href={p.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-white text-[#1e2125] hover:text-[#0ea5e9] flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full bg-white text-[#1e2125] hover:text-[#BBAA51] flex items-center justify-center transition-colors"
                     aria-label="View Live"
                   >
                     <FaExternalLinkAlt size={15} />
@@ -93,8 +93,8 @@ const Projects = () => {
 
               {/* Content */}
               <div className="p-5">
-                <span className="text-[11px] font-semibold text-[#0ea5e9] uppercase tracking-wider">Development</span>
-                <h3 className="text-base font-semibold text-[#1e2125] mt-1 mb-2 group-hover:text-[#0ea5e9] transition-colors">
+                <span className="text-[11px] font-semibold text-[#BBAA51] uppercase tracking-wider">Development</span>
+                <h3 className="text-base font-semibold text-[#1e2125] mt-1 mb-2 group-hover:text-[#BBAA51] transition-colors">
                   {p.name}
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed mb-4">{p.desc}</p>
@@ -109,7 +109,7 @@ const Projects = () => {
                   href={p.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0ea5e9] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#BBAA51] hover:underline"
                 >
                   View Live <FaExternalLinkAlt size={10} />
                 </a>
@@ -124,3 +124,5 @@ const Projects = () => {
 };
 
 export default Projects;
+
+

@@ -8,7 +8,7 @@ const info = [
   { icon: FiMapPin, label: "LOCATION", value: "Nepalgunj, Nepal", href: null },
 ];
 
-const inputClass = "w-full bg-white border border-gray-200 text-[#1e2125] rounded-lg px-4 py-3 text-sm outline-none focus:border-[#0ea5e9] transition-colors";
+const inputClass = "w-full bg-white border border-gray-200 text-[#1e2125] rounded-lg px-4 py-3 text-sm outline-none focus:border-[#BBAA51] transition-colors";
 
 const Contact = () => {
   const ref = useRef(null);
@@ -24,7 +24,7 @@ const Contact = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-14"
         >
-          <p className="text-[#0ea5e9] text-xs font-semibold tracking-[2px] uppercase mb-2">Contact</p>
+          <p className="text-[#BBAA51] text-xs font-semibold tracking-[2px] uppercase mb-2">Contact</p>
           <h2 className="text-3xl md:text-4xl font-bold text-[#1e2125]">Get In Touch</h2>
         </motion.div>
 
@@ -44,13 +44,13 @@ const Contact = () => {
             <div className="space-y-5">
               {info.map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#0ea5e9]/10 flex items-center justify-center text-[#0ea5e9]">
+                  <div className="w-10 h-10 rounded-lg bg-[#BBAA51]/10 flex items-center justify-center text-[#BBAA51]">
                     <Icon size={18} />
                   </div>
                   <div>
                     <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider mb-0.5">{label}</p>
                     {href ? (
-                      <a href={href} className="text-[#1e2125] hover:text-[#0ea5e9] text-sm font-medium transition-colors">{value}</a>
+                      <a href={href} className="text-[#1e2125] hover:text-[#BBAA51] text-sm font-medium transition-colors">{value}</a>
                     ) : (
                       <p className="text-[#1e2125] text-sm font-medium">{value}</p>
                     )}
@@ -94,7 +94,7 @@ const Contact = () => {
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full bg-[#0ea5e9] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#0284c7] transition-colors flex items-center justify-center gap-2"
+                className="w-full bg-[#BBAA51] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#A8973E] transition-colors flex items-center justify-center gap-2"
               >
                 Send Message <FiArrowRight size={16} />
               </motion.button>
@@ -108,3 +108,5 @@ const Contact = () => {
 };
 
 export default Contact;
+
+

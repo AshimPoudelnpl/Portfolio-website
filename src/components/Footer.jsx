@@ -35,10 +35,10 @@ const Footer = () => (
 
         {/* Quick Links */}
         <div>
-          <p className="text-xs font-semibold text-[#0ea5e9] tracking-[2px] uppercase mb-4">Quick Links</p>
+          <p className="text-xs font-semibold text-[#BBAA51] tracking-[2px] uppercase mb-4">Quick Links</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {navLinks.map(({ label, href }) => (
-              <a key={label} href={href} className="text-gray-500 hover:text-[#0ea5e9] text-sm transition-colors">
+              <a key={label} href={href} className="text-gray-500 hover:text-[#BBAA51] text-sm transition-colors">
                 {label}
               </a>
             ))}
@@ -47,7 +47,7 @@ const Footer = () => (
 
         {/* Socials */}
         <div className="md:text-right">
-          <p className="text-xs font-semibold text-[#0ea5e9] tracking-[2px] uppercase mb-4">Find Me</p>
+          <p className="text-xs font-semibold text-[#BBAA51] tracking-[2px] uppercase mb-4">Find Me</p>
           <div className="flex gap-3 md:justify-end">
             {socials.map(({ icon: Icon, href, label }) => (
               <a
@@ -56,7 +56,7 @@ const Footer = () => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-9 h-9 rounded-lg border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#0ea5e9] hover:border-[#0ea5e9] transition-colors"
+                className="w-9 h-9 rounded-lg border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#BBAA51] hover:border-[#BBAA51] transition-colors"
               >
                 <Icon size={15} />
               </a>
@@ -75,3 +75,5 @@ const Footer = () => (
 );
 
 export default Footer;
+
+

@@ -64,7 +64,7 @@ const About = () => {
           transition={{ duration: 0.5 }}
           className="mb-14"
         >
-          <p className="text-[#0ea5e9] text-xs font-bold tracking-[2px] uppercase mb-2">
+          <p className="text-[#BBAA51] text-xs font-bold tracking-[2px] uppercase mb-2">
             ABOUT ME
           </p>
           <h2 className="text-4xl md:text-5xl font-extrabold text-[#1e2125] tracking-tight">
@@ -83,10 +83,10 @@ const About = () => {
               className="group p-8 rounded-2xl bg-[#ecf0f3] shadow-[10px_10px_19px_#bebebe,-10px_-10px_19px_#ffffff] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="mb-6 text-[#0ea5e9] text-3xl">
+                <div className="mb-6 text-[#BBAA51] text-3xl">
                   <Icon />
                 </div>
-                <h3 className="text-xl font-bold text-[#1e2125] mb-4 group-hover:text-[#0ea5e9] transition-colors duration-200">
+                <h3 className="text-xl font-bold text-[#1e2125] mb-4 group-hover:text-[#BBAA51] transition-colors duration-200">
                   {title}
                 </h3>
                 <p className="text-[#3c3e41] text-sm leading-relaxed mb-6">
@@ -105,14 +105,14 @@ const About = () => {
               <div key={skill.label}>
                 <div className="flex justify-between mb-2">
                   <span className="text-xs font-bold tracking-wider text-[#3c3e41] uppercase">{skill.label}</span>
-                  <span className="text-xs font-bold text-[#0ea5e9]">{skill.pct}%</span>
+                  <span className="text-xs font-bold text-[#BBAA51]">{skill.pct}%</span>
                 </div>
                 <div className="h-3 bg-[#ecf0f3] rounded-full overflow-hidden p-0.5 shadow-[inset_3px_3px_6px_#c5c5c5,inset_-3px_-3px_6px_#ffffff]">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={inView ? { width: `${skill.pct}%` } : {}}
                     transition={{ delay: 0.3 + i * 0.1, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full rounded-full bg-gradient-to-r from-[#0ea5e9] to-[#0284c7]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#BBAA51] to-[#A8973E]"
                   />
                 </div>
               </div>
@@ -126,3 +126,5 @@ const About = () => {
 };
 
 export default About;
+
+

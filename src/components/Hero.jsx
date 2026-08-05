@@ -51,7 +51,7 @@ const Hero = () => {
               transition={{ delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-[#1e2125] mb-4 leading-tight"
             >
-              Hi, I'm <span className="text-[#0ea5e9]">Ashim Poudel</span>
+              Hi, I'm <span className="text-[#BBAA51]">Ashim Poudel</span>
             </motion.h1>
 
             <motion.div
@@ -61,8 +61,8 @@ const Hero = () => {
               className="flex items-center gap-2 mb-6 text-xl sm:text-2xl font-semibold"
             >
               <span className="text-gray-400">a </span>
-              <span className="text-[#0ea5e9]">{displayed}</span>
-              <span className="w-[2px] h-6 bg-[#0ea5e9] animate-pulse inline-block" />
+              <span className="text-[#BBAA51]">{displayed}</span>
+              <span className="w-[2px] h-6 bg-[#BBAA51] animate-pulse inline-block" />
             </motion.div>
 
             <motion.p
@@ -82,14 +82,14 @@ const Hero = () => {
             >
               <a
                 href="#contact"
-                className="px-7 py-3 bg-[#0ea5e9] text-white text-sm font-semibold hover:bg-[#0284c7] transition-colors"
+                className="px-7 py-3 bg-[#BBAA51] text-white text-sm font-semibold hover:bg-[#A8973E] transition-colors"
               >
                 Hire Me
               </a>
               <a
                 href="/src/assets/cv.pdf"
                 download
-                className="px-7 py-3 border border-gray-300 text-[#1e2125] text-sm font-semibold hover:border-[#0ea5e9] hover:text-[#0ea5e9] transition-colors"
+                className="px-7 py-3 border border-gray-300 text-[#1e2125] text-sm font-semibold hover:border-[#BBAA51] hover:text-[#BBAA51] transition-colors"
               >
                 Download CV
               </a>
@@ -108,7 +108,7 @@ const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 border border-gray-300 flex items-center justify-center text-gray-500 hover:text-[#0ea5e9] hover:border-[#0ea5e9] transition-colors"
+                  className="w-9 h-9 border border-gray-300 flex items-center justify-center text-gray-500 hover:text-[#BBAA51] hover:border-[#BBAA51] transition-colors"
                 >
                   <Icon size={15} />
                 </a>
@@ -138,3 +138,5 @@ const Hero = () => {
 };
 
 export default Hero;
+
+
