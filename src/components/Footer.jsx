@@ -9,11 +9,11 @@ const socials = [
 ];
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#features" },
-  { label: "Services", href: "#services" },
+  { label: "Home",      href: "#home" },
+  { label: "About",     href: "#features" },
+  { label: "Services",  href: "#services" },
   { label: "Portfolio", href: "#portfolio" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact",   href: "#contact" },
 ];
 
 const Footer = () => (
