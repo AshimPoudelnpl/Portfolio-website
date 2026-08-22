@@ -13,7 +13,7 @@ const services = [
   {
     icon: FiMenu,
     title: "Business Strategy",
-    description: "I throw myself down among the tall grass by the stream as I lie close to the earth.",
+    description: "I throw myself down with among the tall grass by the stream as I lie close to the earth.",
   },
   {
     icon: FiBookOpen,
